@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUYRIK AVTO PARTS - Премиум запчасти</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.png" alt="JUYRIK" class="logo-img" onerror="this.style.display='none'">
+                <span>JUYRIK AVTO PARTS</span>
+            </div>
+            <div class="nav-links">
+                <a href="https://www.instagram.com/zakaz_dubai_parts?igsh=MW0ycW11Nzk4ZzF6MA==" target="_blank" class="nav-btn insta">Instagram</a>
+                <a href="https://go.2gis.com/l7DLL" target="_blank" class="nav-btn dgis">📍 Мы в 2GIS</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero fade-in">
+        <div class="hero-content">
+            <h1>ЗАПЧАСТИ НА КИТАЙСКИЕ И ДРУГИЕ АВТО</h1>
+            <p>Двигатели, коробки передач, кузовные детали. Прямые поставки, гарантия качества и точный подбор.</p>
+            <a href="#lead-form" class="primary-btn">Оставить заявку на деталь</a>
+        </div>
+    </section>
+
+    <section class="catalog-section">
+        <h2 class="section-title fade-in">Выберите марку авто</h2>
+        <p class="subtitle fade-in">Нажмите на марку, чтобы увидеть доступные модели</p>
+        
+        <div class="brands-grid fade-in" id="brands-container">
+            </div>
+
+        <div class="models-wrapper" id="models-wrapper">
+            <h3 id="selected-brand-title"></h3>
+            <div class="models-grid" id="models-grid"></div>
+        </div>
+    </section>
+
+    <section class="global-orders fade-in">
+        <h2 class="section-title">Прямые поставки из-за границы</h2>
+        <p class="subtitle">Не нашли нужную деталь в наличии? Мы доставим её напрямую со складов партнеров в кратчайшие сроки.</p>
+        
+        <div class="countries-grid">
+            <div class="country-card uae">
+                <div class="country-content">
+                    <span class="flag">🇦🇪</span>
+                    <h3>ОАЭ (Дубай)</h3>
+                    <p>Оригинальные запчасти и качественные дубликаты с крупнейших хабов Эмиратов.</p>
+                </div>
+            </div>
+            <div class="country-card korea">
+                <div class="country-content">
+                    <span class="flag">🇰🇷</span>
+                    <h3>Южная Корея</h3>
+                    <p>Прямой заказ контрактных двигателей (ДВС), коробок передач и оригинальных деталей.</p>
+                </div>
+            </div>
+            <div class="country-card china">
+                <div class="country-content">
+                    <span class="flag">🇨🇳</span>
+                    <h3>Китай</h3>
+                    <p>Прямые поставки с заводов-изготовителей кузовных деталей и оптики на любые марки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section fade-in" id="lead-form">
+        <div class="form-container">
+            <div class="form-text">
+                <h2>Нужна помощь в подборе?</h2>
+                <p>Оставьте данные вашего авто и список нужных деталей. Наш менеджер свяжется с вами и предложит лучшие цены!</p>
+            </div>
+            <form class="request-form" id="whatsapp-form">
+                <input type="text" id="client-name" placeholder="Ваше имя" required>
+                <input type="text" id="client-car" placeholder="Марка и модель авто (например: Changan UNI-K)" required>
+                <textarea id="client-parts" placeholder="Какие запчасти вам нужны? (Например: бампер передний, фара правая)" rows="4" required></textarea>
+                <button type="submit" class="submit-btn">Отправить заявку в WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="contacts-section fade-in">
+        <h2 class="section-title">Наши контакты</h2>
+        
+        <div class="address-box">
+            <h3>📍 Рынок Бакорда, 2 вход, 138 бутик</h3>
+            <a href="https://go.2gis.com/l7DLL" target="_blank" class="dgis-link-large">Открыть маршрут в 2GIS</a>
+        </div>
+
+        <div class="whatsapp-grid">
+            <a href="https://wa.me/77472022494" target="_blank" class="wa-btn">
+                <span class="wa-icon">💬</span> Асхат <br> +7 747 202 24 94
+            </a>
+            <a href="https://wa.me/77086886352" target="_blank" class="wa-btn">
+                <span class="wa-icon">💬</span> Бекнур <br> 8 708 688 63 52
+            </a>
+            <a href="https://wa.me/77013752030" target="_blank" class="wa-btn">
+                <span class="wa-icon">💬</span> Талгат <br> +7 701 375 20 30
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 JUYRIK AVTO PARTS. Рынок Бакорда, Бутик 138.</p>
+    </footer>
+
+    <script>
+        // База данных марок и их моделей
+        const carData = {
+            'changan': { name: 'Changan', img: 'changan.png', models: ['CS35 Plus', 'CS55 Plus', 'CS75 Plus', 'UNI-K', 'UNI-V', 'UNI-T', 'Alsvin', 'Hunter'] },
+            'chery': { name: 'Chery', img: 'chery.png', models: ['Tiggo 2', 'Tiggo 4 Pro', 'Tiggo 7 Pro', 'Tiggo 8 Pro Max', 'Arrizo 8'] },
+            'byd': { name: 'BYD', img: 'byd.png', models: ['Song Plus', 'Han', 'Tang', 'Yuan Plus', 'Seagull', 'Destroyer 05'] },
+            'hyundai': { name: 'Hyundai', img: 'hyundai.png', models: ['Tucson', 'Elantra', 'Sonata', 'Santa Fe', 'Palisade', 'Accent'] },
+            'jetour': { name: 'Jetour', img: 'jetour.png', models: ['Dashing', 'X70', 'X70 Plus', 'X90 Plus', 'T2'] },
+            'haval': { name: 'Haval', img: 'haval.png', models: ['Jolion', 'F7', 'F7x', 'Dargo', 'H9', 'M6'] },
+            'mg': { name: 'MG', img: 'mg.png', models: ['MG 5', 'MG ZS', 'MG HS', 'MG RX5', 'MG One'] },
+            'geely': { name: 'Geely', img: 'geely.png', models: ['Coolray', 'Tugella', 'Monjaro', 'Emgrand', 'Atlas Pro'] }
+        };
+
+        const brandsContainer = document.getElementById('brands-container');
+        const modelsWrapper = document.getElementById('models-wrapper');
+        const modelsGrid = document.getElementById('models-grid');
+        const selectedBrandTitle = document.getElementById('selected-brand-title');
+
+        // Создаем кнопки марок
+        for (const [key, data] of Object.entries(carData)) {
+            const brandBtn = document.createElement('div');
+            brandBtn.className = 'brand-item';
+            brandBtn.innerHTML = `
+                <img src="${data.img}" alt="${data.name}" onerror="this.style.display='none'">
+                <span>${data.name}</span>
+            `;
+            brandBtn.onclick = () => showModels(key, brandBtn);
+            brandsContainer.appendChild(brandBtn);
+        }
+
+        // Функция показа моделей
+        function showModels(brandKey, clickedBtn) {
+            // Убираем активный класс у всех
+            document.querySelectorAll('.brand-item').forEach(btn => btn.classList.remove('active'));
+            // Добавляем активный класс нажатой марке
+            clickedBtn.classList.add('active');
+
+            const data = carData[brandKey];
+            selectedBrandTitle.innerText = `Модели ${data.name}:`;
+            
+            modelsGrid.innerHTML = '';
+            data.models.forEach(model => {
+                const modelCard = document.createElement('div');
+                modelCard.className = 'model-card';
+                modelCard.innerText = model;
+                modelsGrid.appendChild(modelCard);
+            });
+
+            modelsWrapper.classList.add('active');
+            
+            // Плавный скролл к моделям
+            modelsWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Обработка формы WhatsApp
+        document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value;
+            const car = document.getElementById('client-car').value;
+            const parts = document.getElementById('client-parts').value;
+            
+            // Формируем текст сообщения
+            const text = `Здравствуйте! Меня зовут ${name}.\nХочу оставить заявку на запчасти.\n\n🚗 Авто: ${car}\n⚙️ Нужные детали:\n${parts}\n\nЖду вашего ответа!`;
+            
+            // Ссылка на WhatsApp Асхата (можете поменять номер)
+            const waLink = `https://wa.me/77472022494?text=${encodeURIComponent(text)}`;
+            window.open(waLink, '_blank');
+        });
+    </script>
+</body>
+</html>
